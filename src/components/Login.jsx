@@ -16,6 +16,8 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 
+import { useNavigate } from "react-router-dom";
+
 const initialFormData = {
   email: "",
   password: "",
@@ -30,6 +32,14 @@ export default function Login() {
     password: false,
     terms: false,
   });
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (isValid) {
+        navigate("/success");
+    }
+  }
 
   const validateEmail = (email) => {
     return String(email)
@@ -134,6 +144,7 @@ export default function Login() {
         {/* FORM */}
         <Box
           component="form"
+          onSubmit={handleSubmit}
           noValidate
           sx={{
             display: "flex",
@@ -183,6 +194,9 @@ export default function Login() {
             helperText={
               errors.email ? "Please enter a valid email address" : ""
             }
+            slotProps={{
+              htmlInput: { "data-cy": "email-input" },
+            }}
           />
 
           <TextField
@@ -197,6 +211,9 @@ export default function Login() {
                 ? "It must contain at least 8 characters, including uppercase letters, lowercase letters, digits, and special characters."
                 : ""
             }
+            slotProps={{
+              htmlInput: { "data-cy": "password-input" },
+            }}
           />
 
           <FormControlLabel
@@ -205,6 +222,9 @@ export default function Login() {
                 onChange={handleChange}
                 checked={form.terms}
                 name="terms"
+                slotProps={{
+                  input: { "data-cy": "terms-checkbox" }, // İçerideki gerçek inputa ulaşır
+                }}
                 color={errors.terms ? "error" : "primary"}
               />
             }
@@ -218,6 +238,8 @@ export default function Login() {
             sx={{ mt: 1, borderRadius: 3 }}
             disabled={!isValid}
             variant="contained"
+            data-cy="submit-button"
+            type="submit"
           >
             Sign In With Email And Password
           </Button>
